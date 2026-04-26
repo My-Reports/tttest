@@ -3,219 +3,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eyad Neon Pro Dashboard - MTD/YTD</title>
+    <title>Eyad Neon Pro - Smart Analytics</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-    
     <style>
-        :root {
-            --neon-cyan: #00ffff;
-            --neon-pink: #ff00ff;
-            --neon-green: #39ff14;
-            --bg-deep: #050508;
-        }
-
-        body {
-            background-color: var(--bg-deep);
-            font-family: 'Tajawal', sans-serif;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }
-
+        :root { --neon-cyan: #00ffff; --neon-pink: #ff00ff; --bg-deep: #050508; }
+        body { background-color: var(--bg-deep); font-family: 'Tajawal', sans-serif; color: #e2e8f0; overflow-x: hidden; }
         .orbitron { font-family: 'Orbitron', sans-serif; }
-
-        /* تأثيرات النيون والإشعاع */
-        .neon-card {
-            background: rgba(10, 10, 15, 0.8);
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .neon-card:hover {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
-            transform: translateY(-3px);
-        }
-
-        .glow-text { text-shadow: 0 0 10px var(--neon-cyan); }
-        .glow-text-pink { text-shadow: 0 0 10px var(--neon-pink); }
-
-        .neon-input {
-            background: #10101a;
-            border: 1px solid #222;
-            color: var(--neon-cyan);
-            font-size: 12px;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .neon-input:focus {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 10px var(--neon-cyan);
-        }
-
-        /* أنيميشن الخلفية */
-        .bg-glow {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(0,255,255,0.1) 0%, transparent 70%);
-            transform: translate(-50%, -50%);
-            z-index: -1;
-            filter: blur(80px);
-            animation: moveGlow 10s infinite alternate;
-        }
-
-        @keyframes moveGlow {
-            from { transform: translate(-60%, -40%); }
-            to { transform: translate(-40%, -60%); }
-        }
-
-        .loader-spin {
-            border: 3px solid rgba(0,255,255,0.1);
-            border-top: 3px solid var(--neon-cyan);
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .neon-card { background: rgba(10, 10, 15, 0.9); border: 1px solid rgba(0, 255, 255, 0.2); box-shadow: 0 0 20px rgba(0,0,0,0.5); backdrop-filter: blur(15px); transition: 0.3s; border-radius: 1.5rem; }
+        .neon-card:hover { border-color: var(--neon-cyan); box-shadow: 0 0 30px rgba(0, 255, 255, 0.2); transform: translateY(-5px); }
+        .glow-text { text-shadow: 0 0 15px var(--neon-cyan); }
+        .neon-input { background: #0f0f1a; border: 1px solid #222; color: var(--neon-cyan); outline: none; transition: 0.3s; border-radius: 0.75rem; }
+        .bg-glow { position: fixed; top: 50%; left: 50%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,255,255,0.08) 0%, transparent 70%); transform: translate(-50%, -50%); z-index: -1; filter: blur(80px); }
     </style>
 </head>
-<body class="p-4">
+<body class="p-4 lg:p-8">
 
     <div class="bg-glow"></div>
 
-    <header class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center mb-8 gap-6 border-b border-cyan-900/30 pb-6">
+    <header class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center mb-10 gap-6 border-b border-cyan-900/30 pb-8">
         <div>
-            <h1 class="text-3xl font-bold orbitron glow-text text-cyan-400">EYAD ANALYTICS <span class="text-xs text-white opacity-50">PRO v3.0</span></h1>
-            <p class="text-[10px] orbitron tracking-[4px] text-pink-500 mt-1">ADVANCED PHARMA INTELLIGENCE</p>
+            <h1 class="text-4xl font-bold orbitron glow-text text-cyan-400 uppercase">System Core <span class="text-sm text-white opacity-40">v3.1</span></h1>
+            <p class="text-[10px] orbitron tracking-[5px] text-pink-500 mt-2">Cybernetic Analytics Engine</p>
         </div>
 
-        <div class="flex gap-3 bg-black/40 p-3 rounded-xl border border-white/5">
+        <div class="flex gap-4 bg-black/50 p-4 rounded-2xl border border-white/5">
             <div class="flex flex-col">
-                <label class="text-[9px] font-bold text-slate-500 uppercase mb-1 mr-2">Year</label>
-                <select id="yearFilter" onchange="updateDashboard()" class="neon-input px-4 py-1.5 rounded-lg w-28"></select>
+                <label class="text-[10px] font-bold text-slate-500 uppercase mb-1">Year</label>
+                <select id="yearFilter" onchange="updateDashboard()" class="neon-input px-4 py-2 text-sm"></select>
             </div>
             <div class="flex flex-col">
-                <label class="text-[9px] font-bold text-slate-500 uppercase mb-1 mr-2">Month</label>
-                <select id="monthFilter" onchange="updateDashboard()" class="neon-input px-4 py-1.5 rounded-lg w-32"></select>
+                <label class="text-[10px] font-bold text-slate-500 uppercase mb-1">Month</label>
+                <select id="monthFilter" onchange="updateDashboard()" class="neon-input px-4 py-2 text-sm"></select>
             </div>
-            <button onclick="resetFilters()" class="self-end mb-0.5 text-[10px] text-slate-400 hover:text-white underline">Reset</button>
         </div>
     </header>
 
-    <div id="loading" class="flex flex-col items-center justify-center py-20">
-        <div class="loader-spin mb-4"></div>
-        <p class="orbitron text-xs text-cyan-500 animate-pulse">STREAMING FROM DATA SOURCE...</p>
+    <div id="statusContainer" class="flex flex-col items-center justify-center py-32">
+        <div id="loader" class="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin mb-6"></div>
+        <p id="statusText" class="orbitron text-sm text-cyan-500 animate-pulse tracking-widest uppercase">Initializing Uplink...</p>
+        <div id="debugInfo" class="mt-8 text-[10px] text-slate-600 font-mono hidden max-w-md text-center"></div>
     </div>
 
     <main id="dashboardContent" class="max-w-7xl mx-auto hidden">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="neon-card p-5 rounded-2xl">
-                <h3 class="text-xs font-bold text-slate-400 mb-2 uppercase">Total Value (Period)</h3>
-                <p id="kpiTotal" class="text-2xl font-extrabold orbitron">0</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="neon-card p-6">
+                <h3 class="text-[10px] font-bold text-slate-500 uppercase mb-2 tracking-widest">Revenue</h3>
+                <p id="kpiTotal" class="text-3xl font-extrabold orbitron text-white">0</p>
             </div>
-            <div class="neon-card p-5 rounded-2xl border-l-4 border-l-cyan-500">
-                <h3 class="text-xs font-bold text-cyan-400 mb-2 uppercase">MTD Sales</h3>
-                <p id="kpiMTD" class="text-2xl font-extrabold orbitron text-cyan-400">0</p>
+            <div class="neon-card p-6 border-l-4 border-l-cyan-500">
+                <h3 class="text-[10px] font-bold text-cyan-500 uppercase mb-2 tracking-widest">MTD</h3>
+                <p id="kpiMTD" class="text-3xl font-extrabold orbitron text-white">0</p>
             </div>
-            <div class="neon-card p-5 rounded-2xl border-l-4 border-l-pink-500">
-                <h3 class="text-xs font-bold text-pink-500 mb-2 uppercase">YTD Sales</h3>
-                <p id="kpiYTD" class="text-2xl font-extrabold orbitron text-pink-500">0</p>
+            <div class="neon-card p-6 border-l-4 border-l-pink-500">
+                <h3 class="text-[10px] font-bold text-pink-500 uppercase mb-2 tracking-widest">YTD</h3>
+                <p id="kpiYTD" class="text-3xl font-extrabold orbitron text-white">0</p>
             </div>
-            <div class="neon-card p-5 rounded-2xl">
-                <h3 class="text-xs font-bold text-slate-400 mb-2 uppercase">Active Cities</h3>
-                <p id="kpiCities" class="text-2xl font-extrabold orbitron">0</p>
+            <div class="neon-card p-6">
+                <h3 class="text-[10px] font-bold text-slate-500 uppercase mb-2 tracking-widest">Cities</h3>
+                <p id="kpiCities" class="text-3xl font-extrabold orbitron text-white">0</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-            <div class="lg:col-span-2 neon-card p-6 rounded-2xl min-h-[450px]">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-sm font-bold glow-text">Sales Performance by City</h3>
-                    <div class="h-1 w-20 bg-gradient-to-r from-cyan-500 to-transparent"></div>
-                </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            <div class="lg:col-span-2 neon-card p-8 min-h-[500px]">
+                <h3 class="text-sm font-bold glow-text mb-8 orbitron tracking-wider">City Sales Pulse</h3>
                 <canvas id="cityChart"></canvas>
             </div>
-
-            <div class="neon-card p-6 rounded-2xl min-h-[450px]">
-                <h3 class="text-sm font-bold glow-text-pink mb-6">City Market Share</h3>
+            <div class="neon-card p-8 min-h-[500px]">
+                <h3 class="text-sm font-bold text-pink-500 mb-8 orbitron tracking-wider">Market Share</h3>
                 <canvas id="shareChart"></canvas>
-            </div>
-        </div>
-
-        <div class="neon-card p-6 rounded-2xl overflow-hidden mb-10">
-            <h3 class="text-sm font-bold mb-4 opacity-70">Top 5 Cities Detail</h3>
-            <div class="overflow-x-auto">
-                <table class="w-full text-right text-xs">
-                    <thead>
-                        <tr class="text-slate-500 border-b border-white/5 font-mono">
-                            <th class="pb-3 pr-4">CITY</th>
-                            <th class="pb-3">SALES VALUE</th>
-                            <th class="pb-3 text-center">CONTRIBUTION</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody" class="divide-y divide-white/5"></tbody>
-                </table>
             </div>
         </div>
     </main>
 
-   <script>
-    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1LM_FCFntjAiE2AbxU1fQfBy9bJUz62yGV5ItcMThoURwyWD0gwJxqFMroGI7D2lvlGimuSpJuMLu/pub?gid=246012400&single=true&output=csv';
+    <script>
+        const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1LM_FCFntjAiE2AbxU1fQfBy9bJUz62yGV5ItcMThoURwyWD0gwJxqFMroGI7D2lvlGimuSpJuMLu/pub?gid=246012400&single=true&output=csv';
+        let fullData = [];
+        let chartInstance, shareInstance;
 
-    let fullData = [];
-    let chartInstance = null;
-    let shareInstance = null;
-    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        function updateStatus(msg, isError = false) {
+            const txt = document.getElementById('statusText');
+            txt.innerText = msg;
+            if (isError) {
+                txt.classList.replace('text-cyan-500', 'text-rose-500');
+                document.getElementById('loader').classList.add('hidden');
+            }
+        }
 
-    async function init() {
-        console.log("Attempting to fetch data...");
-        
-        Papa.parse(CSV_URL, {
-            download: true,
-            header: true,
-            skipEmptyLines: true,
-            // محاولة جلب البيانات كملف خارجي مضمون
-            complete: (results) => {
-                if (results.data && results.data.length > 0) {
-                    console.log("Data loaded:", results.data.length, "rows");
-                    fullData = processRawData(results.data);
+        async function init() {
+            updateStatus("FETCHING REMOTE CSV...");
+            
+            Papa.parse(CSV_URL, {
+                download: true,
+                header: true,
+                skipEmptyLines: true,
+                complete: (results) => {
+                    if(!results.data || results.data.length === 0) {
+                        updateStatus("ERROR: SHEET IS EMPTY", true);
+                        return;
+                    }
+                    
+                    const headers = results.meta.fields;
+                    console.log("Headers found:", headers);
+                    
+                    fullData = autoProcessData(results.data, headers);
+                    
+                    if(fullData.length === 0) {
+                        updateStatus("ERROR: NO VALID ROWS FOUND", true);
+                        document.getElementById('debugInfo').classList.remove('hidden');
+                        document.getElementById('debugInfo').innerText = "Columns found in your sheet: " + headers.join(", ");
+                        return;
+                    }
+
                     setupFilters(fullData);
                     updateDashboard();
-                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('statusContainer').classList.add('hidden');
                     document.getElementById('dashboardContent').classList.remove('hidden');
-                } else {
-                    showError("الملف مستلم ولكنه فارغ. تأكد من وجود بيانات في Google Sheets.");
+                },
+                error: (err) => {
+                    updateStatus("CONNECTION FAILED", true);
+                    console.error(err);
                 }
-            },
-            error: (err) => {
-                console.error("PapaParse Error:", err);
-                showError("فشل الاتصال بالرابط. يرجى تشغيل الملف عبر خادم (Live Server) أو رفعه على استضافة.");
-            }
-        });
-    }
+            });
+        }
 
-    function showError(msg) {
-        document.getElementById('loading').innerHTML = `
-            <div class="text-center p-6 neon-card rounded-xl border-pink-500">
-                <p class="text-pink-500 font-bold mb-4">⚠️ خطأ في تحميل البيانات</p>
-                <p class="text-white text-xs mb-6">${msg}</p>
-                <button onclick="location.reload()" class="bg-cyan-600 text-white px-6 py-2 rounded-full text-[10px] font-bold">إعادة المحاولة</button>
-            </div>
-        `;
-    }
+        // خوارزمية ذكية لاكتشاف الأعمدة تلقائياً
+        function autoProcessData(data, headers) {
+            // البحث عن عمود المدينة
+            const cityKey = headers.find(h => ['city', 'المدينة', 'مدينة', 'region', 'location'].includes(h.toLowerCase().trim())) || headers[0];
+            // البحث عن عمود القيمة
+            const valKey = headers.find(h => h.toLowerCase().includes('value') || h.includes('قيمة') || h.toLowerCase().includes('sales') || h.includes('JD') || h.includes('USD')) || headers[1];
+            
+            console.log(`Mapping: City -> ${cityKey}, Value -> ${valKey}`);
 
-    // ابقِ بقية الدوال (processRawData, updateDashboard, renderCharts) كما هي في الكود السابق
-    // ...
-</script>
+            return data.map(row => {
+                const city = row[cityKey] || "Unknown";
+                const value = parseFloat(String(row[valKey]).replace(/[^0-9.-]+/g, "")) || 0;
+                let date = new Date();
+                if (row.date || row.Date || row.التاريخ) date = new Date(row.date || row.Date || row.التاريخ);
+                
+                return { city, value, year: date.getFullYear(), month: date.getMonth(), fullDate: date };
+            }).filter(r => r.city !== "Unknown" && r.value > 0);
+        }
+
+        function setupFilters(data) {
+            const years = [...new Set(data.map(r => r.year))].sort((a, b) => b - a);
+            document.getElementById('yearFilter').innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+            const months = ["All Months", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            document.getElementById('monthFilter').innerHTML = months.map((m, i) => `<option value="${i === 0 ? 'all' : i-1}">${m}</option>`).join('');
+        }
+
+        function updateDashboard() {
+            const year = parseInt(document.getElementById('yearFilter').value);
+            const month = document.getElementById('monthFilter').value;
+            
+            let filtered = fullData.filter(r => r.year === year);
+            if (month !== "all") filtered = filtered.filter(r => r.month === parseInt(month));
+
+            const total = filtered.reduce((s, r) => s + r.value, 0);
+            const citySales = {};
+            filtered.forEach(r => citySales[r.city] = (citySales[r.city] || 0) + r.value);
+            const sorted = Object.entries(citySales).sort((a,b) => b[1] - a[1]);
+
+            // MTD/YTD
+            const lastDate = new Date(Math.max(...fullData.filter(r => r.year === year).map(r => r.fullDate)));
+            const mtd = fullData.filter(r => r.year === year && r.month === lastDate.getMonth()).reduce((s,r)=> s+r.value, 0);
+            const ytd = fullData.filter(r => r.year === year && r.month <= lastDate.getMonth()).reduce((s,r)=> s+r.value, 0);
+
+            document.getElementById('kpiTotal').innerText = formatNum(total);
+            document.getElementById('kpiMTD').innerText = formatNum(mtd);
+            document.getElementById('kpiYTD').innerText = formatNum(ytd);
+            document.getElementById('kpiCities').innerText = sorted.length;
+
+            renderCharts(sorted);
+        }
+
+        function renderCharts(cityData) {
+            const labels = cityData.map(x => x[0]).slice(0, 10);
+            const values = cityData.map(x => x[1]).slice(0, 10);
+            const ctx = document.getElementById('cityChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: 'rgba(0, 255, 255, 0.1)',
+                        borderColor: '#00ffff',
+                        borderWidth: 2,
+                        borderRadius: 10,
+                        hoverBackgroundColor: '#00ffff'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { grid: { color: '#111' }, ticks: { color: '#444' } }, x: { grid: { display: false }, ticks: { color: '#888' } } }, plugins: { legend: { display: false } } }
+            });
+
+            const sCtx = document.getElementById('shareChart').getContext('2d');
+            if (shareInstance) shareInstance.destroy();
+            shareInstance = new Chart(sCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels.slice(0, 5),
+                    datasets: [{ data: values.slice(0, 5), backgroundColor: ['#00ffff', '#ff00ff', '#39ff14', '#f79d00', '#9d50bb'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '80%', plugins: { legend: { position: 'bottom', labels: { color: '#666', font: { size: 10 } } } } }
+            });
+        }
+
+        function formatNum(v) { return new Intl.NumberFormat('en-US').format(Math.floor(v)); }
+        init();
+    </script>
 </body>
 </html>
